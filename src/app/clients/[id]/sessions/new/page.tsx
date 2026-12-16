@@ -1,11 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowRight, AudioLines, CheckCircle2, CloudUpload, FileAudio, Info, Mic, MicOff, PenLine } from "lucide-react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ClientInfoCard } from "@/components/client-info-card";
 
 export default function NewSessionPage() {
+  const params = useParams<{ id: string }>();
   const [file, setFile] = useState<File | null>(null);
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState("");
@@ -57,7 +59,7 @@ export default function NewSessionPage() {
         {file && <div className="selected-audio"><FileAudio size={18}/><span>{file.name}</span><span>{(file.size / 1024 / 1024).toFixed(1)} MB</span></div>}
         <section className="session-option manual-option">
           <div className="session-illustration"><div className="illustration-orb"><PenLine size={58}/><FileAudio size={34}/></div></div>
-          <div className="session-copy"><h2>وارد کردن اطلاعات به صورت دستی</h2><p>یادداشت‌های جلسه را به صورت دستی ثبت کنید.</p><Link className="outline-action manual-link" href={`/clients/demo/record`}><ArrowRight size={17}/> ورود به فرم پرونده</Link></div>
+          <div className="session-copy"><h2>وارد کردن اطلاعات به صورت دستی</h2><p>یادداشت‌های جلسه را به صورت دستی ثبت کنید.</p><Link className="outline-action manual-link" href={`/clients/${params.id}/record`}><ArrowRight size={17}/> ورود به فرم پرونده</Link></div>
         </section>
         <div className="privacy-note"><Info size={20}/><div><strong>محرمانگی اطلاعات شما</strong><p>تمام اطلاعات شما محرمانه و امن است و صرفاً جهت ثبت، تحلیل و تکمیل پرونده استفاده می‌شود.</p></div></div>
         <button className="primary-btn" type="button" disabled={!file && !recordedUrl} style={{ marginTop: 18, opacity: !file && !recordedUrl ? .5 : 1, width: "100%" }} onClick={() => alert("فایل آماده ارسال است؛ اتصال به سرویس پردازش صوت در مرحله بعد انجام می‌شود.")}>ارسال برای تحلیل و تکمیل پرونده</button>
