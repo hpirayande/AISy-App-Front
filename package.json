@@ -18,7 +18,8 @@
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.4.0",
     "@radix-ui/react-slot": "^1.2.3",
-    "@fontsource/vazirmatn": "^5.2.6"
+    "@fontsource/vazirmatn": "^5.2.6",
+    "@radix-ui/react-label": "^2.1.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
@@ -28,6 +29,7 @@
     "eslint": "^9.0.0",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "^4.1.18",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "@eslint/eslintrc": "^3.3.1"
   }
 }
