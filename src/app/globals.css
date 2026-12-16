@@ -57,7 +57,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .nav-link { display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;color:#d4e4e9;text-decoration:none;font-size:14px;margin:3px 0;transition:background .18s ease,color .18s ease; }
 .nav-link:hover { background:#ffffff12;color:white; }
 .nav-link.active { background:rgba(255,255,255,.14);color:white;box-shadow:inset -3px 0 #8DBDEB; }
-.main-area { min-width:0; flex:1; }
+.main-area { min-width:0; flex:1; background-color:var(--background); background-image:linear-gradient(rgba(247,250,254,.78),rgba(247,250,254,.78)),url('/main_background.png'); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
 .topbar { min-height:76px;background:rgba(255,255,255,.86);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 36px;backdrop-filter:blur(14px); }
 .content { max-width:1440px;margin:0 auto;padding:34px 38px 56px; }
 .panel { background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 5px 22px rgba(48,91,125,.045); }
