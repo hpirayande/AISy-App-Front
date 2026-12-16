@@ -107,3 +107,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .selected-audio audio { width:100%; }
 @media(max-width:1050px){.record-layout,.session-layout{grid-template-columns:260px minmax(0,1fr);gap:16px}.session-option{grid-template-columns:1fr}.session-illustration{min-height:130px}}
 @media(max-width:760px){.record-layout,.session-layout{grid-template-columns:1fr}.record-layout>div:first-child,.session-layout>aside{order:2}.record-layout>section,.session-layout>div.panel{order:1}.session-option{padding:15px}.content{padding:20px 14px}.topbar{padding:0 14px}}
+
+
+/* Keep the client profile and session action on the right, beside the RTL sidebar. */
+.record-layout,.session-layout { direction:ltr; }
+.record-layout > div:first-child,.session-layout > aside { grid-column:2; direction:rtl; }
+.record-layout > section,.session-layout > div.panel { grid-column:1; direction:rtl; }
+@media(max-width:760px){
+  .record-layout,.session-layout { direction:rtl; }
+  .record-layout > div:first-child,.session-layout > aside,
+  .record-layout > section,.session-layout > div.panel { grid-column:1; }
+  .record-layout > div:first-child,.session-layout > aside { order:1; }
+  .record-layout > section,.session-layout > div.panel { order:2; }
+}
